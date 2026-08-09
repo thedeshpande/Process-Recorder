@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Recorder</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="header">
+        <img src="../assets/logo-48.png" alt="Process Recorder Logo" class="logo" onerror="this.style.display='none'">
+        <h1>Process Recorder</h1>
+        <p class="subtitle">Turn your browser actions into documentation</p>
+    </div>
+
+    <div class="recording-panel">
+        <h3 id="status-text">Ready to record</h3>
+        <p id="step-count"></p>
+        
+        <!-- EXPORT OPTIONS TOGGLE (Global Setting) -->
+        <div class="export-options">
+            <label>
+                <input type="checkbox" id="toggle-screenshots" checked>
+                Capture Screenshots
+            </label>
+        </div>
+
+        <button id="start-btn" class="primary-btn">Start Recording</button>
+        <button id="stop-btn" class="danger-btn" style="display: none;">Stop Recording</button>
+    </div>
+
+    <div id="review-section" style="display: none;">
+        <hr>
+        <h3>Process Review</h3>
+        <p class="subtitle">Review your captured steps</p>
+        
+        <div id="steps-list">
+            <!-- Steps will be injected here dynamically by popup.js -->
+        </div>
+
+        <button id="download-btn" class="success-btn">Download PDF</button>
+    </div>
+
+    <script src="../export/jspdf.umd.min.js"></script>
+    <script src="../export/pdf.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
